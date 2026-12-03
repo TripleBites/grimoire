@@ -1,20 +1,14 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.20)
+project(grimoire VERSION 0.1.0 LANGUAGES CXX)
 
-project(grimoire LANGUAGES CXX)
-
-set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/core/*.cpp"
-)
+option(GRIMOIRE_BUILD_EXAMPLES "Build examples" ON)
 
-file(GLOB_RECURSE HEADERS CONFIGURE_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/core/*.hpp"
-)
+add_subdirectory(src)
 
-add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS})
-
-target_include_directories(grimoire PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/core"
-)
+if(GRIMOIRE_BUILD_EXAMPLES)
+    add_subdirectory(examples)
+endif()
